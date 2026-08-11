@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tha — Feito com Amor | Slow Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf5ef;
+    --sand:#f0e6da;
+    --rose:#b76e79;
+    --magenta:#b03460;
+    --terracotta:#c17c5b;
+    --ink:#2e2a26;
+    --soft:#8a7f76;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;width:100%;z-index:100;
+    background:rgba(250,245,239,.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(176,52,96,.12);
+    transition:box-shadow .3s;
+  }
+  .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--magenta)}
+  .logo small{display:block;font-family:'Jost';font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);margin-top:-8px}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--ink);font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--magenta);transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  .btn-wpp{
+    background:var(--magenta);color:#fff;padding:10px 22px;border-radius:30px;
+    text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .btn-wpp:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(176,52,96,.3)}
+  .hamburger{display:none;font-size:1.5rem;background:none;border:none;cursor:pointer}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:120px 24px 60px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;
+    background:radial-gradient(circle,rgba(183,110,121,.15),transparent 70%);border-radius:50%;
+  }
+  .hero::after{
+    content:'';position:absolute;bottom:-30%;left:-10%;width:500px;height:500px;
+    background:radial-gradient(circle,rgba(193,124,91,.15),transparent 70%);border-radius:50%;
+  }
+  .hero-content{max-width:800px;position:relative;z-index:2}
+  .hero-eyebrow{font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
+  .hero h1{
+    font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.2rem);
+    font-weight:400;line-height:1.15;margin-bottom:24px;
+  }
+  .hero h1 em{font-family:'Dancing Script',cursive;font-style:normal;color:var(--magenta);font-size:1.15em}
+  .hero p{max-width:520px;margin:0 auto 36px;color:var(--soft);font-size:1.05rem;font-weight:300}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--ink);color:var(--cream);padding:16px 40px;border-radius:40px;
+    text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;
+    transition:all .3s;
+  }
+  .btn-primary:hover{background:var(--magenta);transform:translateY(-2px)}
+  .btn-ghost{
+    border:1px solid var(--ink);color:var(--ink);padding:16px 40px;border-radius:40px;
+    text-decoration:none;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;transition:all .3s;
+  }
+  .btn-ghost:hover{border-color:var(--magenta);color:var(--magenta)}
+
+  /* ===== MARQUEE ===== */
+  .marquee{background:var(--ink);color:var(--cream);padding:16px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:scroll 25s linear infinite;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase}
+  .marquee-track span{margin:0 40px}
+  .marquee-track .heart{color:var(--rose)}
+  @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:100px 24px}
+  .container{max-width:1200px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:60px}
+  .section-head .eyebrow{font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+  .section-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400}
+  .section-head h2 em{font-family:'Dancing Script',cursive;font-style:normal;color:var(--magenta)}
+
+  /* ===== COLEÇÃO ===== */
+  .filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+  .filter-btn{
+    background:none;border:1px solid var(--sand);padding:10px 26px;border-radius:30px;
+    font-family:'Jost';font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    cursor:pointer;transition:all .3s;color:var(--soft);
+  }
+  .filter-btn.active,.filter-btn:hover{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+  .card{
+    background:#fff;border-radius:16px;overflow:hidden;
+    box-shadow:0 4px 20px rgba(46,42,38,.06);transition:transform .4s, box-shadow .4s;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(46,42,38,.12)}
+  .card-img{
+    aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .card-img .ph{
+    text-align:center;color:rgba(255,255,255,.85);font-size:.75rem;
+    letter-spacing:.2em;text-transform:uppercase;padding:20px;
+  }
+  .card-img .ph .icon{font-size:2.4rem;display:block;margin-bottom:10px}
+  .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card-img img.hide{display:none}
+  .card-img[data-gallery]{cursor:pointer}
+  .card-img .fotos{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.65rem;letter-spacing:.1em;padding:4px 12px;border-radius:20px}
+  .loja-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .loja-foto{position:relative}
+  .card-tag{
+    position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);
+    padding:5px 14px;border-radius:20px;font-size:.65rem;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--magenta);font-weight:500;
+  }
+  .card-info{padding:20px;text-align:center}
+  .card-info h3{font-family:'Playfair Display',serif;font-weight:400;font-size:1.15rem;margin-bottom:6px}
+  .card-info p{font-size:.8rem;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+  .card.hide{display:none}
+
+  /* tons de placeholder inspirados nas peças reais */
+  .g1{background:linear-gradient(135deg,#c4574e,#a03d3d)}
+  .g2{background:linear-gradient(135deg,#e8a2b0,#c47e90)}
+  .g3{background:linear-gradient(135deg,#b8942f,#96761f)}
+  .g4{background:linear-gradient(135deg,#d98a9e,#b76e79)}
+  .g5{background:linear-gradient(135deg,#9db3c4,#74889c)}
+  .g6{background:linear-gradient(135deg,#d9c1a8,#b59a7d)}
+  .g7{background:linear-gradient(135deg,#a8826e,#8a6753)}
+  .g8{background:linear-gradient(135deg,#c9b8d4,#a38fb3)}
+
+  /* ===== PROCESSO ===== */
+  .processo{background:var(--sand)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+  .step{
+    background:var(--cream);border-radius:16px;padding:40px 28px;text-align:center;
+    border:1px dashed rgba(176,52,96,.3);position:relative;transition:transform .3s;
+  }
+  .step:hover{transform:translateY(-6px)}
+  .step-num{
+    font-family:'Dancing Script',cursive;font-size:2.6rem;color:var(--rose);line-height:1;
+  }
+  .step h3{font-family:'Playfair Display',serif;font-weight:400;margin:14px 0 10px;font-size:1.2rem}
+  .step p{font-size:.9rem;color:var(--soft);font-weight:300}
+
+  /* ===== LOJA ===== */
+  .loja-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .loja-fotos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .loja-foto{
+    border-radius:14px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.85);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    text-align:center;padding:16px;
+  }
+  .loja-foto:nth-child(1){grid-column:span 2;aspect-ratio:2/1}
+  .loja-texto h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;margin-bottom:20px}
+  .loja-texto p{color:var(--soft);font-weight:300;margin-bottom:16px}
+  .loja-dados{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+  .loja-dados div{display:flex;gap:12px;align-items:center;font-size:.95rem}
+  .loja-dados .ico{color:var(--magenta);font-size:1.1rem}
+
+  /* ===== DEPOIMENTOS ===== */
+  .depo{background:var(--ink);color:var(--cream)}
+  .depo .section-head h2{color:var(--cream)}
+  .depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+  .depo-card{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:32px;
+  }
+  .depo-card .stars{color:var(--terracotta);margin-bottom:14px;letter-spacing:4px}
+  .depo-card p{font-weight:300;font-style:italic;margin-bottom:18px;color:rgba(250,245,239,.85)}
+  .depo-card strong{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose)}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{text-align:center;background:linear-gradient(135deg,var(--rose),var(--magenta));color:#fff}
+  .cta-final h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;margin-bottom:16px}
+  .cta-final p{opacity:.9;margin-bottom:32px;font-weight:300}
+  .cta-final .btn-primary{background:#fff;color:var(--magenta)}
+  .cta-final .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:var(--soft);padding:60px 24px 30px;text-align:center}
+  footer .logo{color:var(--cream);font-size:2.4rem}
+  footer .social{margin:24px 0;display:flex;gap:16px;justify-content:center}
+  footer .social a{
+    width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--cream);
+    text-decoration:none;transition:all .3s;font-size:.8rem;
+  }
+  footer .social a:hover{background:var(--magenta);border-color:var(--magenta)}
+  footer small{display:block;margin-top:24px;font-size:.75rem;letter-spacing:.1em}
+
+  /* ===== FLOAT WPP ===== */
+  .float-wpp{
+    position:fixed;bottom:24px;right:24px;width:58px;height:58px;background:#25d366;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(37,211,102,.4);z-index:99;text-decoration:none;
+    transition:transform .3s;
+  }
+  .float-wpp:hover{transform:scale(1.1)}
+  .float-wpp svg{width:30px;height:30px;fill:#fff}
+
+  /* ===== RESPONSIVO ===== */
+  @media(max-width:820px){
+    .nav-links{display:none}
+    .hamburger{display:block}
+    .loja-grid{grid-template-columns:1fr}
+    section{padding:70px 20px}
+  }
+  .nav-links.open{
+    display:flex;position:absolute;top:100%;left:0;width:100%;flex-direction:column;
+    background:var(--cream);padding:24px;gap:20px;border-bottom:1px solid var(--sand);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">tha<span>❤</span><small>Feito com Amor</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#colecao">Coleção</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#loja">A Loja</a></li>
+      <li><a href="#depoimentos">Feedbacks</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn-wpp" href="https://api.whatsapp.com/send?phone=5575992180000" target="_blank">Pedir no WhatsApp</a>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Slow Fashion · Atelier</p>
+    <h1>Peças feitas à mão,<br>para ter <em>pra toda a vida</em></h1>
+    <p>Bem-vinda ao nosso universo. Cada peça nasce de um croqui e é costurada com amor, uma a uma. Enviamos para todo o Brasil. 📦</p>
+    <div class="hero-btns">
+      <a href="#colecao" class="btn-primary">Ver Coleção</a>
+      <a href="https://api.whatsapp.com/send?phone=5575992180000" class="btn-ghost" target="_blank">Falar com a Tha</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Feito com amor <span class="heart">❤</span></span><span>Slow fashion</span><span>Peças únicas</span><span>Enviamos para todo o Brasil</span><span>Feito à mão <span class="heart">❤</span></span>
+    <span>Feito com amor <span class="heart">❤</span></span><span>Slow fashion</span><span>Peças únicas</span><span>Enviamos para todo o Brasil</span><span>Feito à mão <span class="heart">❤</span></span>
+  </div>
+</div>
+
+<!-- COLEÇÃO -->
+<section id="colecao">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Nossas peças</p>
+      <h2>Coleção <em>atual</em></h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Tudo</button>
+      <button class="filter-btn" data-filter="vestidos">Vestidos</button>
+      <button class="filter-btn" data-filter="conjuntos">Conjuntos</button>
+      <button class="filter-btn" data-filter="saias">Saias</button>
+      <button class="filter-btn" data-filter="blusas">Blusas</button>
+    </div>
+    <div class="grid" id="productGrid">
+      <div class="card" data-cat="vestidos">
+        <div class="card-img g1" data-gallery><span class="card-tag">Novo</span><img src="img/vestido-xadrez.jpeg" alt="Vestido xadrez" loading="lazy"><img class="hide" src="img/vestido-xadrez-2.jpeg" alt="Vestido xadrez" loading="lazy"><img class="hide" src="img/vestido-xadrez-3.jpeg" alt="Vestido xadrez" loading="lazy"><span class="fotos">3 fotos</span></div>
+        <div class="card-info"><h3>Vestido Listrado Verão</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="saias">
+        <div class="card-img g2" data-gallery><img src="img/vestido-rosa-1.jpeg" alt="Vestido rosa" loading="lazy"><img class="hide" src="img/vestido-rosa-2.jpeg" alt="Vestido rosa" loading="lazy"><span class="fotos">2 fotos</span></div>
+        <div class="card-info"><h3>Saia Rosa Babados</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="vestidos">
+        <div class="card-img g3" data-gallery><span class="card-tag">Novo</span><img src="img/vestido-amarelo-1.jpeg" alt="Vestido amarelo" loading="lazy"><img class="hide" src="img/vestido-amarelo-2.jpeg" alt="Vestido amarelo" loading="lazy"><span class="fotos">2 fotos</span></div>
+        <div class="card-info"><h3>Vestido Mostarda Gola Rendada</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="vestidos">
+        <div class="card-img g4" data-gallery><img src="img/vestido-marrom-1.jpeg" alt="Vestido marrom" loading="lazy"><img class="hide" src="img/vestido-marrom-2.jpeg" alt="Vestido marrom" loading="lazy"><img class="hide" src="img/vestido-marrom-3.jpeg" alt="Vestido marrom" loading="lazy"><span class="fotos">3 fotos</span></div>
+        <div class="card-info"><h3>Vestido Poá Camadas</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="conjuntos">
+        <div class="card-img g5" data-gallery><img src="img/calça-blusa-azul-1.jpeg" alt="Conjunto jeans" loading="lazy"><img class="hide" src="img/calça-blusa-azul-2.jpeg" alt="Conjunto jeans" loading="lazy"><span class="fotos">2 fotos</span></div>
+        <div class="card-info"><h3>Conjunto Cropped + Saia Midi</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="blusas">
+        <div class="card-img g6" data-gallery><img src="img/calça-rosa-blusa-azul-1.jpeg" alt="Camisa rosa" loading="lazy"><img class="hide" src="img/calça-rosa-blusa-azul-2.jpeg" alt="Camisa rosa" loading="lazy"><img class="hide" src="img/calça-rosa-blusa-azul-3.jpeg" alt="Camisa rosa" loading="lazy"><span class="fotos">3 fotos</span></div>
+        <div class="card-info"><h3>Camisa Rosa Ampla</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="conjuntos">
+        <div class="card-img g7" data-gallery><span class="card-tag">Últimas unidades</span><img src="img/vestido-xadrez-3.jpeg" alt="Conjunto estampado" loading="lazy"><img class="hide" src="img/vestido-rosa-2.jpeg" alt="Conjunto estampado" loading="lazy"><span class="fotos">2 fotos</span></div>
+        <div class="card-info"><h3>Conjunto Cropped Estampado</h3><p>Consultar valor</p></div>
+      </div>
+      <div class="card" data-cat="vestidos">
+        <div class="card-img g8" data-gallery><img src="img/vestido-marrom-2.jpeg" alt="Vestido floral" loading="lazy"><img class="hide" src="img/vestido-marrom-3.jpeg" alt="Vestido floral" loading="lazy"><span class="fotos">2 fotos</span></div>
+        <div class="card-info"><h3>Vestido Floral Manga Longa</h3><p>Consultar valor</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Do croqui à peça</p>
+      <h2>Feito <em>à mão</em>, do começo ao fim</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>O Croqui</h3><p>Toda peça começa desenhada à mão, pensada nos mínimos detalhes.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>O Tecido</h3><p>Escolhemos tecidos de qualidade, feitos para durar pra toda a vida.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>A Costura</h3><p>Cada peça é cortada e costurada artesanalmente no nosso atelier.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Até Você</h3><p>Embalada com carinho e enviada para qualquer lugar do Brasil. ❤</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOJA -->
+<section id="loja">
+  <div class="container">
+    <div class="loja-grid">
+      <div class="loja-fotos">
+        <div class="loja-foto g7"><img src="img/fachada.jpeg" alt="Fachada da loja" loading="lazy"></div>
+        <div class="loja-foto g6"><img src="img/foto-interior.jpeg" alt="Interior da loja" loading="lazy"></div>
+        <div class="loja-foto g5"><img src="img/detalhe-lustre.jpeg" alt="Detalhe do lustre" loading="lazy"></div>
+      </div>
+      <div class="loja-texto">
+        <p class="eyebrow" style="font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--rose);margin-bottom:12px">Visite-nos</p>
+        <h2>Nossa loja física</h2>
+        <p>Um espaço pensado para você experimentar cada peça com calma e sentir de perto o cuidado em cada costura. Venha tomar um café com a gente!</p>
+        <div class="loja-dados">
+          <div><span class="ico">📍</span> Rua Exemplo, 123 — Centro, Sua Cidade/BA</div>
+          <div><span class="ico">🕐</span> Seg a Sex: 9h às 18h · Sáb: 9h às 13h</div>
+          <div><span class="ico">📦</span> Enviamos para todo o Brasil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo" id="depoimentos">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Feedbacks</p>
+      <h2>Quem veste, <em>ama</em></h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card"><div class="stars">★★★★★</div><p>"A qualidade das peças é surreal. Dá pra sentir que foi feito com carinho em cada detalhe."</p><strong>— Juliana N.</strong></div>
+      <div class="depo-card"><div class="stars">★★★★★</div><p>"Comprei pelo WhatsApp e chegou super rápido. A embalagem já é um presente à parte!"</p><strong>— Maria F.</strong></div>
+      <div class="depo-card"><div class="stars">★★★★★</div><p>"Peças atemporais mesmo. Tenho um vestido há anos e continua perfeito, como novo."</p><strong>— Camila R.</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-final" id="contato">
+  <div class="container">
+    <h2>Quer uma peça feita pra você?</h2>
+    <p>Chame no WhatsApp e vamos conversar sobre a peça dos seus sonhos. ❤</p>
+    <a href="https://api.whatsapp.com/send?phone=5575992180000" class="btn-primary" target="_blank">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">tha<span>❤</span></a>
+  <p style="margin-top:8px;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase">Feito com Amor · Slow Fashion</p>
+  <div class="social">
+    <a href="https://instagram.com/thafeitocomamor" target="_blank" title="Instagram">IG</a>
+    <a href="https://api.whatsapp.com/send?phone=5575992180000" target="_blank" title="WhatsApp">WA</a>
+  </div>
+  <small>© 2025 Tha Feito com Amor — Todos os direitos reservados</small>
+</footer>
+
+<!-- FLOAT WHATSAPP -->
+<a class="float-wpp" href="https://api.whatsapp.com/send?phone=5575992180000" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.7.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"></path></svg>
+</a>
+
+<script>
+  // Filtro de produtos
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('#productGrid .card').forEach(card => {
+        card.classList.toggle('hide', f !== 'all' && card.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Galeria: clica no card para trocar a foto
+  document.querySelectorAll('#productGrid .card').forEach(card => {
+    const imgs = card.querySelectorAll('.card-img img');
+    if (imgs.length < 2) return;
+    let idx = 0;
+    card.querySelector('.card-img').addEventListener('click', () => {
+      imgs[idx].classList.add('hide');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.remove('hide');
+    });
+  });
+</script>
+
+
+
+</body></html>
